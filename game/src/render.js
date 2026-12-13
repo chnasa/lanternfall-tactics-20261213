@@ -132,7 +132,7 @@ function battle(c) {
   if (reach) for (const v of reach.values()) { const [px, py] = tileXY(v.x, v.y);
     c.fillStyle = 'rgba(91,184,214,.34)'; rr(c, px + 3, py + 3, T - 6, T - 6, 8); c.fill();
     c.strokeStyle = 'rgba(168,224,232,.8)'; c.lineWidth = 1.5; rr(c, px + 3, py + 3, T - 6, T - 6, 8); c.stroke();
-    txt(c, String(v.cost), px + T - 11, py + T - 9, 11, '#dff4ff', 'center', true); }
+    c.fillStyle='rgba(8,18,32,.85)'; c.beginPath(); c.arc(px+T-12,py+T-12,10,0,7); c.fill(); txt(c, String(v.cost), px + T - 12, py + T - 7, 14, '#dff4ff', 'center', true); }
   if (G.sel && (G.action === 'attack' || G.ability)) {
     const ab = G.ability ? ABILITIES[G.ability] : null;
     const range = ab ? ab.range : G.sel.range;
